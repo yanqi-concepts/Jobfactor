@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700&display=swap" rel="stylesheet">
 
 
     <link rel="stylesheet" type="text/css" href="assets/main.css" />
@@ -17,7 +18,7 @@
   </head>
   <body>
     <a id="button"><i class="fa-solid fa-arrow-up"></i></a>
-    <!-- <nav class="navbar navbar-expand-lg navbar-light py-4">
+    <nav class="navbar navbar-expand-lg navbar-light py-4">
         <div class="container">
           <a class="navbar-brand" href="#"><img src="assets/images/icon.png"></a>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -27,7 +28,7 @@
             <ul class="navbar-nav w-100 justify-content-center" style="gap: 45px;">
               <li class="nav-item"> <a class="nav-link py-1 active" href="index.html">Home</a> </li>
               <li class="nav-item"> <a class="nav-link py-1" href="about.html">About Us</a> </li>
-              <li class="nav-item"> <a class="nav-link py-1" href="#">Community</a> </li>
+              <li class="nav-item"> <a class="nav-link py-1" data-bs-toggle="modal" data-bs-target="#communityModal">Community</a> </li>
               <li class="nav-item nav-item-res"> <a class="nav-link py-1" href="#">LINKEDIN <i class="fa-brands fa-linkedin-in"></i></a></li>
               <li class="nav-item nav-item-res"> <a class="nav-link py-1" href="#">TWITTER <i class="fa-brands fa-twitter"></i></a> </li>
               <li class="nav-item nav-item-res"> <a class="nav-link py-1" href="#">FACEBOOK <i class="fa-brands fa-facebook-f"></i> </a> </li>
@@ -36,11 +37,11 @@
               <li class="nav-item nav-item-res"> <a class="nav-link py-1" href="#">TIKTOK <i class="fa-brands fa-tiktok"></i></a> </li>
             </ul>
             <div class="d-flex nav-last-item">
-                <button type="button" class="btn btn-primary" style="padding: 12px 56px 12px 56px; white-space: pre; font-size: 16px;">Sign-up for Beta</button>
+                <button type="button" class="btn btn-primary" style="padding: 12px 56px 12px 56px; white-space: pre; font-size: 16px;" data-bs-toggle="modal" data-bs-target="#signup">Sign-up for Beta</button>
             </div>
           </div>
         </div>
-    </nav> -->
+    </nav>
 
     <section class="hero-section">
         <div class="container-fluid">
@@ -266,7 +267,7 @@
                             <img src="assets/images/Line 1.svg">
                             <p class="mb-0">Subscribe to our Newsletter and also get early access for Beta</p>
                         </div>
-                        <button class="btn btn-primary">Subscribe</button>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#signup">Subscribe</button>
                     </div>
                 </div>
             </div>
@@ -287,6 +288,144 @@
         </div>
     </section>
 
+
+    <div class="modal fade" id="signup" tabindex="-1" aria-hidden="true" style="z-index: 9999999;">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header pb-0 d-none d-lg-block">
+                    <div class="modal-first">
+                        <h5 class="modal-title" id="signupLabel">Get Exclusive Early Access to Our Upcoming Beta Launch
+                            Sign Up to our Beta Program Today.</h5>
+                        <button type="button" class="btn-cross pt-1" data-bs-dismiss="modal"><i class="fa-sharp fa-regular fa-circle-xmark" style="font-size:22px; color:#a1a1a1;"></i></button>
+                    </div>
+                    <p>We will keep you in the know, so you are the first to gain access to this amazing product.</p>
+                </div>
+                <div class="modal-header pb-0 d-md-block d-lg-none">
+                    <div class="modal-first flip align-items-center">
+                        <h5 class="modal-title pt-3" id="signupLabel">Sign up</h5>
+                        <button type="button" class="btn-cross pt-1" data-bs-dismiss="modal"><i class="fa-sharp fa-regular fa-circle-xmark" style="font-size:22px; color:#a1a1a1;"></i></button>
+                    </div>
+                    <p class="text-center">Get Exclusive Early Access to Our Upcoming Beta Launch</p>
+                </div>
+                <div class="modal-body pt-2">
+                    <form>
+                        <div class="input-group">
+                            <span><i class="fa-solid fa-user"></i></span>
+                            <div>
+                                <input type="text" id="fullname" class="form-input"  onkeyup="this.setAttribute('value', this.value);" value="" />
+                                <label for="fullname" class="form-input-label">Full Name</label>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <span><i class="fa-solid fa-envelope"></i></span>
+                            <div>
+                                <input type="email" id="email" class="form-input"  onkeyup="this.setAttribute('value', this.value);" value="" />
+                                <label for="email" class="form-input-label">Email</label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="betaCheck">
+                                <label class="form-check-label" for="betaCheck">
+                                I would love to get an early access for Beta
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Sign-up for Beta</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+  
+    <div class="modal fade" id="questModal" tabindex="-1" aria-labelledby="questModalLabel" aria-hidden="true" style="z-index: 9999999;">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header pb-0 justify-content-between mb-3 d-none d-lg-flex">
+                <div class="d-flex align-items-center" style="gap:16px;">
+                    <div>
+                        <img src="assets/images/24-support.svg"/>
+                    </div>
+                    <div>
+                        <div class="modal-first">
+                            <h5 class="modal-title" id="signupLabel">Questions and Feedback</h5>
+                        </div>
+                        <p class="my-1">Have any questions or comments, let us know.</p>
+                    </div>
+                </div>
+                <button type="button" class="btn-cross pt-1" data-bs-dismiss="modal"><i class="fa-sharp fa-regular fa-circle-xmark" style="font-size:22px; color:#a1a1a1;"></i></button>
+            </div>
+
+            <div class="modal-header pb-0 justify-content-between flex-column mb-3 d-md-flex d-lg-none" style="gap:15px;">
+                <button type="button" class="btn-cross pt-1" data-bs-dismiss="modal"><i class="fa-sharp fa-regular fa-circle-xmark" style="font-size:22px; color:#a1a1a1;"></i></button>
+                <div class="d-flex align-items-center flex-wrap flex-column" style="gap:16px;">
+                    <div>
+                        <img src="assets/images/24-support.svg"/>
+                    </div>
+                    <div>
+                        <div class="modal-first justify-content-center">
+                            <h5 class="modal-title text-center" id="signupLabel">Questions and Feedback</h5>
+                        </div>
+                        <p class="my-1 text-center justify-content-center">Have any questions or comments, let us know.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body pt-2">
+                <form>
+                    <div class="input-group">
+                        <span><i class="fa-solid fa-user"></i></span>
+                        <div>
+                            <input type="text" id="fullname" class="form-input"  onkeyup="this.setAttribute('value', this.value);" value="" />
+                            <label for="fullname" class="form-input-label">Full Name</label>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <span><i class="fa-solid fa-envelope"></i></span>
+                        <div>
+                            <input type="email" id="email" class="form-input"  onkeyup="this.setAttribute('value', this.value);" value="" />
+                            <label for="email" class="form-input-label">Email</label>
+                        </div>
+                    </div>
+                    <textarea class="form-control" placeholder="Write your comment or question" rows="7"></textarea>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="betaCheck">
+                            <label class="form-check-label" for="betaCheck">
+                            I would love to get an early access for Beta
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign-up for Beta</button>
+                </form>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="communityModal" tabindex="-1" aria-labelledby="communityModalLabel" aria-hidden="true" style="z-index: 9999999;">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header pb-2 justify-content-center">
+                    <div class="modal-first">
+                        <h5 class="modal-title w-100 text-center" id="signupLabel">Join our Jobfactor community</h5>
+                        <button type="button" class="btn-cross pt-1" data-bs-dismiss="modal"><i class="fa-sharp fa-regular fa-circle-xmark" style="font-size:22px; color:#a1a1a1;"></i></button>
+                    </div>
+                    <p>Joining our community gives you access to updates, newsletter and more.</p>
+                </div>
+                <div class="modal-body pt-2 pb-4">
+                    <div class="d-flex social-icon">
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     
     <footer>
         <div class="container">
@@ -296,8 +435,8 @@
                 </div>
                 <div class="col-md-12 col-lg-6">
                     <div class="d-flex align-items-center justify-content-md-center justify-content-lg-end footer-sec">
-                        <p>Questions and comments?</p>
-                        <p>About us</p>
+                        <p data-bs-toggle="modal" data-bs-target="#questModal" style="cursor: pointer;">Questions and comments?</p>
+                        <a href="about.html" class="footer-nav">About us</a>
                     </div>
                 </div>
                 <div class="col-md-12 text-center">
