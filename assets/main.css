@@ -204,6 +204,7 @@ li.nav-item a:hover {background-color: #FFC24C;border-radius: 6px;color: white !
     animation-iteration-count: infinite;
     animation-name: bounce-1;
     animation-timing-function: linear;
+    width: 70%;
 }
 @keyframes bounce-1 {
     0%   { transform: translateY(0); }
@@ -222,7 +223,7 @@ li.nav-item a:hover {background-color: #FFC24C;border-radius: 6px;color: white !
 /*---- hero section ------*/
 
 /*---- approch section ------*/
-.approch{ background-color: #0E3A4B; }
+.approch{ background-color: #0E3A4B; position: relative;top: -15px;}
 .approch h1{ color: #FFC24C; font-family: 'Rajdhani', sans-serif; font-size: 45px; margin-top: 117px; margin-bottom: 100px; font-weight: 700;}
 .approch h2{ margin-top: 48px; margin-bottom: 16px; color: white; }
 .approch p{ color: #95CCE1; font-size: 16px; }
@@ -302,7 +303,11 @@ footer{ background-color: #FAFAFA; padding-top: 56px; padding-bottom: 25px; padd
 footer p,.footer-nav{ font-family: 'Open Sans'; font-style: normal; font-weight: 600; font-size: 16px; line-height: 50px; margin-bottom: 0px; color: black;text-decoration: none;}
 .footer-sec{ gap:45px; }
 /*---- footer section ------*/
-
+@media only screen and (max-width: 425px) {
+    .bounce-2{
+        width: 100%;
+    }
+}
 
 @media only screen and (max-width: 768px) {
     .aboutus { padding: 50px 15px; }
@@ -321,6 +326,7 @@ footer p,.footer-nav{ font-family: 'Open Sans'; font-style: normal; font-weight:
     .hero-section{ height: auto; }
     .hero-img{ max-width: 293px; }
     .hero-section button { padding: 21px 34px; font-size: 18px; }
+    .approch{top: 0px;}
     .dream-card-div{padding: 20px !important;}
     .dream-background{display: none;}
     .score2{ margin-bottom: 88px; }
