@@ -6,10 +6,12 @@
 }
 .nav-item-res{display: none !important;}
 p{ font-family: 'Open Sans', sans-serif; }
-.btn-primary{ font-size: 20px;font-family: 'Open Sans', sans-serif; background-color: #05668D; border-color: #05668D; border-radius: 10px; font-weight: bold; letter-spacing: 0.15%; }
+.btn-primary,.btn-primary:disabled{ font-size: 20px;font-family: 'Open Sans', sans-serif; background-color: #05668D; border-color: #05668D; border-radius: 10px; font-weight: bold; letter-spacing: 0.15%; }
 .btn-primary:hover,.btn-primary:focus,.btn-primary:focus:active {box-shadow: none; background-color: #09465e; border-color: #09465e;}
-.btn-info{ font-size: 20px;font-family: 'Open Sans', sans-serif; background-color: #FFC24C; border-color: #FFC24C; border-radius: 64px; font-weight: bold; letter-spacing: 0.15%; color: white;}
+.btn-info,.btn-info:disabled{ font-size: 20px;font-family: 'Open Sans', sans-serif; background-color: #FFC24C; border-color: #FFC24C; border-radius: 64px; font-weight: bold; letter-spacing: 0.15%; color: white;}
+.btn-info:hover,.btn-info:focus,.btn-info:focus:active {background-color: #ffb422; border-color: #ffb422;color:white;box-shadow: none;}
 .btn-cross {background: transparent;border: none;}
+a:hover {color: #05668D;}
 .nav-item .active { background-color: #FFC24C; border-radius: 6px; color: white !important; font-weight: 600; }
 li.nav-item a:hover {background-color: #FFC24C;border-radius: 6px;color: white !important;font-weight: 600;}
 
@@ -175,10 +177,14 @@ li.nav-item a:hover {background-color: #FFC24C;border-radius: 6px;color: white !
 .nav-item-res i{
     font-size: 19px;
 }
+.carousel-item{
+    animation: fadeIn 5s;
+    transition: transform 2s ease, opacity .5s ease-out;
+}
 
 /*---- hero section ------*/
-.hero-section{ height: 100vh; overflow: hidden; }
-.hero-section h2{ font-family: 'Rajdhani', sans-serif; font-size: 48px; color: #454F54; font-weight: 700; }
+.hero-section{ height: 100vh; overflow: hidden; position: relative;top: -15px; padding-top: 10px;}
+.hero-section h2{ font-family: 'Rajdhani', sans-serif; font-size: 48px; color: #454F54; font-weight: 700;}
 .hero-section p{ color: #67818B; font-size: 18px; }
 .hero-section button{font-weight: bold; padding: 25px 45px; font-size: 21px;}
 .bottom-image{ position: absolute; bottom: 0; width: 70%; }
@@ -191,11 +197,28 @@ li.nav-item a:hover {background-color: #FFC24C;border-radius: 6px;color: white !
     animation-name: bounce-1;
     animation-timing-function: linear;
 }
+.bounce-2 {
+    object-fit: cover;
+    object-position: top;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-name: bounce-1;
+    animation-timing-function: linear;
+}
 @keyframes bounce-1 {
     0%   { transform: translateY(0); }
     50%  { transform: translateY(-20px); }
     100% { transform: translateY(0); }
 }
+
+@keyframes slideInFromLeft {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
 /*---- hero section ------*/
 
 /*---- approch section ------*/
@@ -217,7 +240,7 @@ li.nav-item a:hover {background-color: #FFC24C;border-radius: 6px;color: white !
 .score2 { background: #FFC24C; padding: 32px 0px; margin-bottom: 162px; }
 .score2 h2{ font-family: 'Rajdhani'; font-style: normal; font-weight: 700; font-size: 28px; line-height: 28px; }
 .score2 input{ height: 68px; background: #FFFFFF; border-radius: 4px; border: none; margin-top: 22px; }
-.score2 button{ padding: 10px 31px; border-radius: 4px; position: absolute; top: 10px; right: 12px; }
+.score2 button{ padding: 10px 31px; border-radius: 4px; position: absolute; top: 8px; right: 12px; }
 .right-image{ position: relative; }
 .right-image img{ position: absolute; object-fit: cover; bottom: -344px; right: 0; width: 85%; }
 /*---- score 2 section ------*/
@@ -225,7 +248,7 @@ li.nav-item a:hover {background-color: #FFC24C;border-radius: 6px;color: white !
 /*---- dream section ------*/
 .dream{ background: #FFF0D2; }
 .dream h2{ font-family: 'Rajdhani'; font-style: normal; font-weight: 700; font-size: 48px; line-height: 61px; color: #23282B; }
-.dream button{ border-radius: 64px; padding: 8px 32px; }
+.dream button:disabled{ border-radius: 64px; padding: 8px 32px; opacity: 1;}
 .dream-cards{ background: #102228; border-radius: 20px; color: #EDEDED; padding: 36px 28px; margin-bottom: 64px; }
 .dream-cards p{ font-size: 14px; line-height: 22px; }
 .dream-cards h2{ font-family: 'Open Sans', sans-serif; font-style: normal; font-weight: 700; font-size: 20px; line-height: 27px; color: #FFFFFF; margin-top: 32px; margin-bottom: 20px; }
@@ -235,7 +258,7 @@ li.nav-item a:hover {background-color: #FFC24C;border-radius: 6px;color: white !
 /*---- newsletter section ------*/
 .newsletter .yellow-div{ margin-top: 110px; margin-bottom: 110px; background: #ffc24c; padding: 8px 10px 8px 40px; border-radius: 8px; }
 .newsletter p{ font-weight: 400; font-size: 16px; line-height: 24px; color: #555E61; }
-.newsletter button{ padding: 17px 64px; width: 218px; font-weight: 700; font-size: 20px; line-height: 28px; border-radius: 8px; }
+.newsletter button{ padding: 17px 64px; width: 218px; font-weight: 700; font-size: 20px; line-height: 28px; border-radius: 8px; text-transform: uppercase;}
 /*---- newsletter section ------*/ 
 
 .welcome { margin-bottom: 92px; }
@@ -249,7 +272,8 @@ li.nav-item a:hover {background-color: #FFC24C;border-radius: 6px;color: white !
 .email-section{ background-color: #FFC24C; padding: 40px 0px; }
 .email-section h1{ font-family: 'Rajdhani', sans-serif; color: #23282B; font-weight: 700; }
 .email-section input{ height: 68px; background: #FFFFFF; border-radius: 4px; border: none; margin-top: 22px; }
-.email-section button{ padding: 10px 18px; border-radius: 4px; position: absolute; top: 10px; right: 12px; }
+.email-section input:focus{box-shadow: none;}
+.email-section button{ padding: 10px 18px; border-radius: 4px; position: absolute; top: 8px; right: 12px; }
 .env-div{ background: #EDF3F6; border-radius: 8px; padding: 7px 11px; }
 .env-div i{ color: #05668D; }
 .email-adjust{ padding-left: 5.5%; }
@@ -272,7 +296,8 @@ li.nav-item a:hover {background-color: #FFC24C;border-radius: 6px;color: white !
 
 /*---- footer section ------*/
 .social-icon { justify-content: center; flex-wrap: wrap; }
-.social-icon a { color: white; background-color: #05668D; padding: 10px 15px; margin: 10px; border-radius: 50%; }
+.social-icon a { color: white; background-color: #05668D; margin: 10px; border-radius: 50%; width: 50px;height: 50px;}
+.social-icon a i {font-size: 19px;padding: 15px;}
 footer{ background-color: #FAFAFA; padding-top: 56px; padding-bottom: 25px; padding-left: 14px; padding-right: 14px; }
 footer p,.footer-nav{ font-family: 'Open Sans'; font-style: normal; font-weight: 600; font-size: 16px; line-height: 50px; margin-bottom: 0px; color: black;text-decoration: none;}
 .footer-sec{ gap:45px; }
@@ -299,6 +324,8 @@ footer p,.footer-nav{ font-family: 'Open Sans'; font-style: normal; font-weight:
     .dream-card-div{padding: 20px !important;}
     .dream-background{display: none;}
     .score2{ margin-bottom: 88px; }
+    .score h2{margin-top: 80px;}
+    .score2 button,.email-section button{top: 8px;}
     .email-adjust { padding: 0% 10%; text-align: center; }
     .welcome h2{ font-size: 35px; padding-top: 25px; font-weight: 600; padding-bottom: 6px; }
     .wel-sec2{ margin-top: 0 !important; padding-top: 0!important; }
