@@ -11,8 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700&display=swap" rel="stylesheet">
-
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" integrity="sha512-1cK78a1o+ht2JcaW6g8OXYwqpev9+6GqOkz9xmBN9iUUhIndKtxwILGWYOSibOKjLsEdjyjZvYDq/cZwNeak0w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
     <link rel="stylesheet" type="text/css" href="assets/main.css" />
     <title>Jobfactor</title>
   </head>
@@ -68,19 +68,19 @@
         <div class="container">
             <div class="row" style="padding-bottom: 106px;">
                 <div class="col-md-12">
-                    <h1 class="text-center">Our Approch</h1>
+                    <h1 class="text-center" data-aos="zoom-in">Our Approch</h1>
                 </div>
-                <div class="col-md-12 col-lg-4 text-center mb-4">
+                <div class="col-md-12 col-lg-4 text-center mb-4" data-aos="fade-up" data-aos-anchor-placement="center-center" style="transition-delay: 1s;">
                     <img src="assets/images/Frame 6.svg">
                     <h2>Predictive Analysis</h2>
                     <p>A holistic and accurate method of evaluating  job fit.</p>
                 </div>
-                <div class="col-md-12 col-lg-4 text-center mb-4">
+                <div class="col-md-12 col-lg-4 text-center mb-4" data-aos="fade-up" data-aos-anchor-placement="center-center" style="transition-delay: 2s;">
                     <img src="assets/images/Frame 8.svg">
                     <h2>Peer Review</h2>
                     <p>Jobfactor uses peer to peer feedback to create a level playing field for everyone to have equal opportunity to get hired</p>
                 </div>
-                <div class="col-md-12 col-lg-4 text-center mb-4">
+                <div class="col-md-12 col-lg-4 text-center mb-4" data-aos="fade-up" data-aos-anchor-placement="center-center" style="transition-delay: 3s;">
                     <img src="assets/images/Frame 9.svg">
                     <h2>Skill Assessment</h2>
                     <p>Our skill assessment system are directly linked to job requirements. This gives companies and professionals a powerful tool to increase the speed and quality of job match.</p>
@@ -463,6 +463,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.3/jquery.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
         $(document).ready(function(){
             var btn = $('#button');
@@ -479,6 +480,11 @@
             $('html, body').animate({scrollTop:0}, '300');
             });
         });
+    </script>
+    <script>
+        AOS.init({
+            duration: 1200,
+        })
     </script>
   </body>
 </html>

@@ -7,6 +7,7 @@
 .nav-item-res{display: none !important;}
 p{ font-family: 'Open Sans', sans-serif; }
 .btn-primary{ font-size: 20px;font-family: 'Open Sans', sans-serif; background-color: #05668D; border-color: #05668D; border-radius: 10px; font-weight: bold; letter-spacing: 0.15%; }
+.btn-primary:hover,.btn-primary:focus,.btn-primary:focus:active {box-shadow: none; background-color: #09465e; border-color: #09465e;}
 .btn-info{ font-size: 20px;font-family: 'Open Sans', sans-serif; background-color: #FFC24C; border-color: #FFC24C; border-radius: 64px; font-weight: bold; letter-spacing: 0.15%; color: white;}
 .btn-cross {background: transparent;border: none;}
 .nav-item .active { background-color: #FFC24C; border-radius: 6px; color: white !important; font-weight: 600; }
