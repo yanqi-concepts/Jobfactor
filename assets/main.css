@@ -14,7 +14,6 @@ p{ font-family: 'Open Sans', sans-serif; }
 a:hover {color: #05668D;}
 .nav-item .active { background-color: #FFC24C; border-radius: 6px; color: white !important; font-weight: 600; }
 li.nav-item a:hover {background-color: #FFC24C;border-radius: 6px;color: white !important;font-weight: 600;}
-
 .modal-header{
     display: flex;
     flex-direction: row;
@@ -259,7 +258,7 @@ li.nav-item a:hover {background-color: #FFC24C;border-radius: 6px;color: white !
 /*---- newsletter section ------*/
 .newsletter .yellow-div{ margin-top: 110px; margin-bottom: 110px; background: #ffc24c; padding: 8px 10px 8px 40px; border-radius: 8px; }
 .newsletter p{ font-weight: 400; font-size: 16px; line-height: 24px; color: #555E61; }
-.newsletter button{ padding: 17px 64px; width: 218px; font-weight: 700; font-size: 20px; line-height: 28px; border-radius: 8px; text-transform: uppercase;}
+.newsletter button{ padding: 17px 0px; width: 218px; font-weight: 700; font-size: 20px; line-height: 28px; border-radius: 8px; text-transform: uppercase;}
 /*---- newsletter section ------*/ 
 
 .welcome { margin-bottom: 92px; }
