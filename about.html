@@ -164,6 +164,19 @@
         </div>
     </section>
 
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center py-5 my-5">
+                    <img src="assets/images/success.svg">
+                    <h2>You’ve signed up for Beta!</h2>
+                    <p>We will let you know when we are up.</p>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="modal fade" id="signup" tabindex="-1" aria-hidden="true" style="z-index: 9999999;">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content">
@@ -174,6 +187,7 @@
                         <button type="button" class="btn-cross pt-1" data-bs-dismiss="modal"><i class="fa-sharp fa-regular fa-circle-xmark" style="font-size:22px; color:#a1a1a1;"></i></button>
                     </div>
                     <p>We will keep you in the know, so you are the first to gain access to this amazing product.</p>
+                    <p class="error-label"></p>
                 </div>
                 <div class="modal-header pb-0 d-md-block d-lg-none">
                     <div class="modal-first flip align-items-center">
@@ -186,15 +200,15 @@
                     <form>
                         <div class="input-group">
                             <span><i class="fa-solid fa-user"></i></span>
-                            <div>
-                                <input type="text" id="fullname" class="form-input"  onkeyup="this.setAttribute('value', this.value);" value="" />
+                            <div style="width: 80%;">
+                                <input type="text" id="fullname1" class="form-input"  onkeyup="this.setAttribute('value', this.value);" value="" />
                                 <label for="fullname" class="form-input-label">Full Name</label>
                             </div>
                         </div>
                         <div class="input-group">
                             <span><i class="fa-solid fa-envelope"></i></span>
-                            <div>
-                                <input type="email" id="email" class="form-input"  onkeyup="this.setAttribute('value', this.value);" value="" />
+                            <div style="width: 80%;">
+                                <input type="email" id="email1" class="form-input"  onkeyup="this.setAttribute('value', this.value);" value="" />
                                 <label for="email" class="form-input-label">Email</label>
                             </div>
                         </div>
@@ -206,7 +220,7 @@
                                 </label>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary">Sign-up for Beta</button>
+                        <button type="button" class="btn btn-primary signUp">Sign-up for Beta</button>
                     </form>
                 </div>
             </div>
@@ -230,6 +244,7 @@
                 </div>
                 <button type="button" class="btn-cross pt-1" data-bs-dismiss="modal"><i class="fa-sharp fa-regular fa-circle-xmark" style="font-size:22px; color:#a1a1a1;"></i></button>
             </div>
+            
 
             <div class="modal-header pb-0 justify-content-between flex-column mb-3 d-md-flex d-lg-none" style="gap:15px;">
                 <button type="button" class="btn-cross pt-1" data-bs-dismiss="modal"><i class="fa-sharp fa-regular fa-circle-xmark" style="font-size:22px; color:#a1a1a1;"></i></button>
@@ -247,30 +262,33 @@
             </div>
             <div class="modal-body pt-2">
                 <form>
+                    <div >
+                        <p class="error-label"></p>
+                    </div>
                     <div class="input-group">
                         <span><i class="fa-solid fa-user"></i></span>
                         <div>
-                            <input type="text" id="fullname" class="form-input"  onkeyup="this.setAttribute('value', this.value);" value="" />
-                            <label for="fullname" class="form-input-label">Full Name</label>
+                            <input type="text" id="fullname2" class="form-input"  onkeyup="this.setAttribute('value', this.value);" value="" />
+                            <label for="fullname2" class="form-input-label">Full Name</label>
                         </div>
                     </div>
                     <div class="input-group">
                         <span><i class="fa-solid fa-envelope"></i></span>
                         <div>
-                            <input type="email" id="email" class="form-input"  onkeyup="this.setAttribute('value', this.value);" value="" />
-                            <label for="email" class="form-input-label">Email</label>
+                            <input type="email" id="email2" class="form-input"  onkeyup="this.setAttribute('value', this.value);" value="" />
+                            <label for="email2" class="form-input-label">Email</label>
                         </div>
                     </div>
-                    <textarea class="form-control" placeholder="Write your comment or question" rows="7"></textarea>
+                    <textarea id="message2" class="form-control" placeholder="Write your comment or question" rows="7"></textarea>
                     <div class="mb-3">
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="betaCheck">
+                            <input class="form-check-input" type="checkbox" id="betaCheck2">
                             <label class="form-check-label" for="betaCheck">
                             I would love to get an early access for Beta
                             </label>
                         </div>
                     </div>
-                    <button type="submit" class="btn btn-primary">Sign-up for Beta</button>
+                    <button type="button" class="btn btn-primary signUp2">Sign-up for Beta</button>
                 </form>
             </div>
         </div>
@@ -350,9 +368,61 @@
             });
 
             btn.on('click', function(e) {
-            e.preventDefault();
-            $('html, body').animate({scrollTop:0}, '300');
+                e.preventDefault();
+                $('html, body').animate({scrollTop:0}, '300');
             });
+        });
+    </script>
+    <script>
+        function sendToMailchimp(email, fname, lname, msg) {
+            var api = "0c44095b68b406cce36a6a4cc5bc6290-us13";
+            var dataCenter = "us13";
+            var listId = "6aa6a57fcf";
+            $.ajax({
+                url: `https://${dataCenter}.api.mailchimp.com/2.0/lists/subscribe.json?apikey=${api}&id=${listId}&email[email]=${email}&merge_vars[FNAME]=${fname}&merge_vars[LNAME]=${lname}&merge_vars[MSG]=${msg}&double_optin=false&send_welcome=false`,
+                type: 'GET',
+                success: function(response) {
+                    $('#signup').modal('hide');
+                    $('#questModal').modal('hide');
+                    $('#successModal').modal('show');
+                },
+                error: function (xhr, status) {
+                    if(status == "error"){
+                        $(".error-label").text("This email is already been register for beta.");
+                    }else{
+                        alert('something went wrong');
+                    }
+                },
+            });
+        }
+
+        $('.signUp').click(function(e){
+            e.preventDefault();
+            
+            var fullName = $('#fullname1').val().split(" ");
+            var email = $('#email1').val();
+
+            if($('#betaCheck').is(":checked") == true && email != '' && fullName != ''){
+                $(".error-label").text(" ");
+                sendToMailchimp(email, fullName[0], fullName[1] || "", "");
+            }else{
+                $(".error-label").text("please fill all the values.");
+            }
+        });
+
+        $('.signUp2').click(function(e){
+            e.preventDefault();
+
+            var fullName = $('#fullname2').val().split(" ");
+            var email = $('#email2').val();
+            var message = $('#message2').val();
+
+            if($('#betaCheck2').is(":checked") == true && email != '' && fullName != '' && message != ''){
+                $(".error-label").text(" ");
+                sendToMailchimp(email, fullName[0], fullName[1] || "", message);
+            }else{
+                $(".error-label").text("please fill all the values.");
+            }
         });
     </script>
   </body>
