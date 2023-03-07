@@ -390,7 +390,7 @@
                     if(status == "error"){
                         $(".error-label").text("This email is already been register for beta.");
                     }else{
-                        alert('something went wrong');
+                        alert('Something went wrong');
                     }
                 },
             });
@@ -421,7 +421,7 @@
                 $(".error-label").text(" ");
                 sendToMailchimp(email, fullName[0], fullName[1] || "", message);
             }else{
-                $(".error-label").text("please fill all the values.");
+                $(".error-label").text("Please fill all the values.");
             }
         });
     </script>
