@@ -535,7 +535,7 @@
             var fullName = $('#fullname1').val().split(" ");
             var email = $('#email1').val();
 
-            if($('#betaCheck').is(":checked") == true && email != "" && fullName != ""){
+            if($('#betaCheck').is(":checked") == true && email != '' && fullName != ''){
                 $(".error-label").text(" ");
                 sendToMailchimp(email, fullName[0], fullName[1] || "", "");
             }else{
@@ -550,7 +550,7 @@
             var email = $('#email2').val();
             var message = $('#message2').val();
 
-            if($('#betaCheck2').is(":checked") == true && email != "" && fullName != "" && message != ""){
+            if($('#betaCheck2').is(":checked") == true && email != '' && fullName != '' && message != ''){
                 $(".error-label").text(" ");
                 sendToMailchimp(email, fullName[0], fullName[1] || "", message);
             }else{
