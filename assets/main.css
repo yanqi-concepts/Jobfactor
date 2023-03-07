@@ -12,6 +12,9 @@ p{ font-family: 'Open Sans', sans-serif; }
 .btn-cross {background: transparent;border: none;}
 .nav-item .active { background-color: #FFC24C; border-radius: 6px; color: white !important; font-weight: 600; }
 li.nav-item a:hover {background-color: #FFC24C;border-radius: 6px;color: white !important;font-weight: 600;}
+.btn.btn-secondary {background: white;padding: 8px 40px;color: #05668D;border-color: #05668D;border-radius: 10px;}
+.btn-secondary:hover,.btn-secondary:focus{color: #fff;background-color: #05668d;border-color: #05668d; box-shadow: none;}
+.error-label{color: red!important; margin-top: 0 !important;font-size: 14px!important;}
 
 .modal-header{
     display: flex;
@@ -123,6 +126,19 @@ li.nav-item a:hover {background-color: #FFC24C;border-radius: 6px;color: white !
     border-radius: 0px;
     margin-bottom: 16px;
     padding-top: 20px;
+}
+#successModal{transition: 0.4s ease-in;}
+#successModal h2{
+    font-family: 'Open Sans';
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-size: 20px;
+    color: #494949;
+}
+#successModal p{
+    color: #808080;
+    margin-bottom: 30px;
 }
  
 /*---- general ------*/
