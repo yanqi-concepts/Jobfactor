@@ -56,7 +56,7 @@
                         <h2 class="pb-2 d-none d-lg-block" data-aos="fade-left" data-aos-anchor-placement="top">Beyond Resume.Beyond Linkedin.</h2>
                         <h2 class="pb-2 text-center d-md-block d-lg-none" data-aos="fade-left" data-aos-anchor-placement="top">Beyond Resume.<br>Beyond Linkedin.</h2>
                         <p data-aos="fade-left" data-aos-anchor-placement="top">There is a lot more to your professional identity than a resume. Get your Jobfactor Score.</p>
-                        <button type="button" class="btn btn-primary" data-aos="fade-up"  data-aos-anchor-placement="top">Sign-up for Early Access <i class="fa-solid fa-arrow-right"></i></button>
+                        <button type="button" class="btn btn-primary" data-aos="fade-up"  data-aos-anchor-placement="top" data-bs-toggle="modal" data-bs-target="#signup">Sign-up for Early Access <i class="fa-solid fa-arrow-right"></i></button>
                     </div>
                     <img src="assets/images/sector-1.png"class="bottom-image d-none d-lg-block">
                 </div>
@@ -110,7 +110,7 @@
                         <h2>Be the first to know when we go live</h2>
                         <div style="position: relative;">
                             <input type="email" class="form-control" id="email3" placeholder="Enter your email">
-                            <button class="btn btn-primary sendMail"><i class="fa-solid fa-arrow-right"></i></button>
+                            <button class="btn btn-primary sendMail submitBtn"><i class="fa-solid fa-arrow-right"></i></button>
                         </div>
                     </div>
                     <div class="col-md-12 col-lg-5 d-none d-lg-block p-0">
@@ -304,6 +304,23 @@
         </div>
     </div>
 
+    <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center py-5 my-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" version="1.0" width="152px" height="152px" viewBox="0 0 512.000000 512.000000" preserveAspectRatio="xMidYMid meet">
+
+                        <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="red" stroke="none">
+                        <path d="M2390 5114 c-357 -27 -712 -128 -1020 -291 -611 -322 -1074 -888 -1265 -1544 -71 -244 -99 -448 -99 -719 0 -271 28 -475 99 -719 198 -682 689 -1263 1330 -1576 83 -40 188 -87 235 -104 517 -186 1056 -208 1575 -65 698 193 1290 685 1610 1339 40 82 87 188 104 235 156 436 197 881 121 1325 -116 685 -519 1303 -1100 1690 -334 223 -676 353 -1080 410 -107 15 -410 26 -510 19z m410 -1994 l0 -1040 -240 0 -240 0 0 1040 0 1040 240 0 240 0 0 -1040z m0 -1760 l0 -240 -240 0 -240 0 0 240 0 240 240 0 240 0 0 -240z"></path>
+                        </g>
+                    </svg>
+                    <h3 style="margin-top: 10px; margin-bottom: 10px;">Email Already Regsistered</h3>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="modal fade" id="signup" tabindex="-1" aria-hidden="true" style="z-index: 9999999;">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content">
@@ -314,7 +331,6 @@
                         <button type="button" class="btn-cross pt-1" data-bs-dismiss="modal"><i class="fa-sharp fa-regular fa-circle-xmark" style="font-size:22px; color:#a1a1a1;"></i></button>
                     </div>
                     <p>We will keep you in the know, so you are the first to gain access to this amazing product.</p>
-                    <p class="error-label"></p>
                 </div>
                 <div class="modal-header pb-0 d-md-block d-lg-none">
                     <div class="modal-first flip align-items-center">
@@ -324,30 +340,34 @@
                     <p class="text-center">Get Exclusive Early Access to Our Upcoming Beta Launch</p>
                 </div>
                 <div class="modal-body pt-2">
-                    <form>
+                    <form id="signupForm">
                         <div class="input-group">
                             <span><i class="fa-solid fa-user"></i></span>
                             <div style="width: 80%;">
-                                <input type="text" id="fullname1" class="form-input"  onkeyup="this.setAttribute('value', this.value);" value="" />
+                                <p class="required-label">Please Enter Your Name</p>
+                                <input type="text" id="fullname1" class="form-input required"  onkeyup="this.setAttribute('value', this.value);" value="" required />
                                 <label for="fullname" class="form-input-label">Full Name</label>
                             </div>
                         </div>
                         <div class="input-group">
                             <span><i class="fa-solid fa-envelope"></i></span>
                             <div style="width: 80%;">
-                                <input type="email" id="email1" class="form-input"  onkeyup="this.setAttribute('value', this.value);" value="" />
+                                <p class="required-label3">Please enter correct email address before submitting</p>
+                                <p class="required-label">Please Enter Email Address</p>
+                                <input type="email" id="email1" class="form-input required"  onkeyup="this.setAttribute('value', this.value);" value="" required/>
                                 <label for="email" class="form-input-label">Email</label>
                             </div>
                         </div>
                         <div class="mb-3">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="betaCheck">
+                                <p class="required-label2">You must agree before submitting</p>
+                                <input class="form-check-input required-check" type="checkbox" id="betaCheck">
                                 <label class="form-check-label" for="betaCheck">
                                 I would love to get an early access for Beta
                                 </label>
                             </div>
                         </div>
-                        <button type="button" class="btn btn-primary signUp">Sign-up for Beta</button>
+                        <button type="button" class="btn btn-primary signUp submitBtn">Sign-up for Beta</button>
                     </form>
                 </div>
             </div>
@@ -395,27 +415,32 @@
                     <div class="input-group">
                         <span><i class="fa-solid fa-user"></i></span>
                         <div>
-                            <input type="text" id="fullname2" class="form-input"  onkeyup="this.setAttribute('value', this.value);" value="" />
+                            <p class="required-label">Please Enter Your Name</p>
+                            <input type="text" id="fullname2" class="form-input required"  onkeyup="this.setAttribute('value', this.value);" value="" />
                             <label for="fullname2" class="form-input-label">Full Name</label>
                         </div>
                     </div>
                     <div class="input-group">
                         <span><i class="fa-solid fa-envelope"></i></span>
                         <div>
-                            <input type="email" id="email2" class="form-input"  onkeyup="this.setAttribute('value', this.value);" value="" />
+                            <p class="required-label5">Please enter correct email address before submitting</p>
+                            <p class="required-label">Please Enter Email Address</p>
+                            <input type="email" id="email2" class="form-input required"  onkeyup="this.setAttribute('value', this.value);" value="" />
                             <label for="email2" class="form-input-label">Email</label>
                         </div>
                     </div>
-                    <textarea id="message2" class="form-control" placeholder="Write your comment or question" rows="7"></textarea>
+                    <p class="required-label4">Please Enter Your Message</p>
+                    <textarea id="message2" class="form-control required" placeholder="Write your comment or question" rows="7"></textarea>
                     <div class="mb-3">
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="betaCheck2">
+                            <p class="required-label2">You must agree before submitting</p>
+                            <input class="form-check-input required-check" type="checkbox" id="betaCheck2">
                             <label class="form-check-label" for="betaCheck">
                             I would love to get an early access for Beta
                             </label>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-primary signUp2">Sign-up for Beta</button>
+                    <button type="button" class="btn btn-primary signUp2 submitBtn">Sign-up for Beta</button>
                 </form>
             </div>
         </div>
@@ -507,16 +532,62 @@
         })
     </script>
     <script>
-        function successPopup(messageId){
-            if(messageId != null || messageId != ''){
-                $('#signup').modal('hide');
-                $('#questModal').modal('hide');
+
+        function validateEmail($email) {
+            var emailReg = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;
+            return emailReg.test( $email );
+        }
+
+        function validateField(type, that) {
+            var val = $(that).val();
+            var err = 0;
+            switch(type){
+                case "input":
+                    var innerErr = 0;
+                    if( val == '' ){
+                        innerErr++;
+                    } 
+                    err = err + innerErr;
+                    if(innerErr > 0){
+                        $(that).prev('.required-label').css('display','block');
+                        $(that).prev('.required-label4').css('display','block');
+                        $(that).focus();
+                        $(that).addClass('error');
+                    } else {
+                        $(that).prev('.required-label').css('display','none');
+                        $(that).prev('.required-label4').css('display','none');
+                        $(that).removeClass('error');
+                    }
+                    break;
+                case "check":
+                    if($('input:checked').length == 0){
+                        $('.required-label2').css('display','block');
+                        err = err + 1;
+                    }
+                    else{
+                        $('.required-label2').css('display','none');
+                    }
+                    break;
+            }
+            return err;
+        }
+
+        function successPopup(messageId,message){
+
+            $('#signup').modal('hide');
+            $('#questModal').modal('hide');
+            $('.submitBtn').attr('disabled',false);
+            $('input').val('');
+            $("input:checkbox").prop("checked", false);
+
+            if(messageId != null && message == null){
                 $('#successModal').modal('show');
             }
             else{
-                alert('Something went wrong');
+                $('#errorModal').modal('show');
             }
         }
+
         function sendInBlueEarlyBeta(email, fname, lname) {
             const options = {
                 method: 'POST',
@@ -535,8 +606,11 @@
                 })
             };
             fetch('https://api.sendinblue.com/v3/contacts', options)
-            .then(response => successPopup(response.messageId))
+            .then(response => response.json())
+            // .then(response => console.log("id:",response.id))
+            .then(response => successPopup(response.id,response.message))
         }
+
         function sendInBlueNewsLetter(email) {
             const options = {
                 method: 'POST',
@@ -575,21 +649,37 @@
             };
             fetch('https://api.sendinblue.com/v3/smtp/email', options)
             .then(response => response.json())
-            // .then(response => console.log("response :",response.messageId))
             .then(response => successPopup(response.messageId))
             .catch(err => console.error(err));
             
         }
-
+        
         $('.signUp').click(function(e){
             e.preventDefault();
-            
             var fullName = $('#fullname1').val().split(" ");
             var email = $('#email1').val();
+            var valid = validateEmail(email);
+            error = 0;
 
-            if($('#betaCheck').is(":checked") == true && email != '' && fullName != ''){
-                $(".error-label").text(" ");
-                sendInBlueEarlyBeta(email, fullName[0], fullName[1] || "", "");
+            $("#signup").find('input.required:visible,textarea.required:visible').each(function(i,box){
+                error += validateField('input', this);
+            });
+
+            $("#signup").find('.required-check:visible').each(function(i,box){
+              error += validateField('check', this);
+            });
+
+            console.log(error);
+
+            if(error == 0 ){
+                if(valid != false){
+                    $(this).attr("disabled",true);
+                    $(".required-label3").css('display','none');
+                    $(".error-label").text(" ");
+                    sendInBlueEarlyBeta(email, fullName[0], fullName[1] || "", "");
+                }else{
+                    $(".required-label3").css('display','block');
+                }
             }else{
                 $(".error-label").text("Please fill all the values.");
             }
@@ -597,31 +687,49 @@
 
         $('.signUp2').click(function(e){
             e.preventDefault();
-
             var fullName = $('#fullname2').val().split(" ");
             var email = $('#email2').val();
             var message = $('#message2').val();
+            var valid = validateEmail(email);
+            error = 0;
 
-            if($('#betaCheck2').is(":checked") == true && email != '' && fullName != '' && message != ''){
-                $(".error-label").text(" ");
-                sendInBlueQuestionMail(email, fullName, message);
-            }else{
-                $(".error-label").text("Please fill all the values.");
+            $("#questModal").find('input.required:visible,textarea.required:visible').each(function(i,box){
+                error += validateField('input', this);
+            });
+
+            $("#questModal").find('.required-check:visible').each(function(i,box){
+                 error += validateField('check', this);
+            });
+
+            if(error == 0){
+                if(valid != false){
+                    $(this).attr("disabled",true);
+                    sendInBlueQuestionMail(email, fullName, message);
+                }else{
+                    $(".required-label5").css('display','block');
+                }
             }
         });
 
         $('.sendMail').click(function(e){
             e.preventDefault();
             var email = $('#email3').val();
-
             if(email != ''){
-                $(".error-label").text(" ");
+                $(this).attr("disabled",true);
                 sendInBlueNewsLetter(email);
             }
             else{
                 alert('something went wrong');
             }
         });
+
+        $(document).on('keyup','.required', function(){
+            validateField('input', this);
+        });
+        $(document).on('change','.required-check', function(){
+            validateField('check', this);
+        });
+        
     </script>
   </body>
 </html>
