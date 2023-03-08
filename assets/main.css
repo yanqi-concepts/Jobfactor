@@ -12,8 +12,9 @@ p{ font-family: 'Open Sans', sans-serif; }
 .btn-info:hover,.btn-info:focus,.btn-info:focus:active {background-color: #e29d18; border-color: #e29d18;color:white;box-shadow: none; }
 .btn-cross {background: transparent;border: none;}
 a:hover {color: #05668D;}
+.nav-item a{position: relative; overflow: hidden;}
 .nav-item .active { background-color: #FFC24C; border-radius: 6px; color: white !important; font-weight: 600; }
-li.nav-item a:hover {background-color: #FFC24C;border-radius: 6px;color: white !important;font-weight: 600;}
+li.nav-item a:hover {border-radius: 6px;color: white !important;}
 .error-label{color:red !important;margin-top: 0px !important;font-size: 14px !important;}
 .btn.btn-secondary {color: #05668D; border-color: #05668D; background-color: white;padding: 6px 40px;}
 

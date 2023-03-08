@@ -109,8 +109,8 @@
                     <div class="col-md-12 col-lg-7 email-adjust">
                         <h2>Be the first to know when we go live</h2>
                         <div style="position: relative;">
-                            <input type="email" class="form-control" placeholder="Enter your email">
-                            <button class="btn btn-primary"><i class="fa-solid fa-arrow-right"></i></button>
+                            <input type="email" class="form-control" id="email3" placeholder="Enter your email">
+                            <button class="btn btn-primary sendMail"><i class="fa-solid fa-arrow-right"></i></button>
                         </div>
                     </div>
                     <div class="col-md-12 col-lg-5 d-none d-lg-block p-0">
@@ -507,26 +507,78 @@
         })
     </script>
     <script>
-        function sendToMailchimp(email, fname, lname, msg) {
-            var api = "0c44095b68b406cce36a6a4cc5bc6290-us13";
-            var dataCenter = "us13";
-            var listId = "6aa6a57fcf";
-            $.ajax({
-                url: `https://${dataCenter}.api.mailchimp.com/2.0/lists/subscribe.json?apikey=${api}&id=${listId}&email[email]=${email}&merge_vars[FNAME]=${fname}&merge_vars[LNAME]=${lname}&merge_vars[MSG]=${msg}&double_optin=false&send_welcome=false`,
-                type: 'GET',
-                success: function(response) {
-                    $('#signup').modal('hide');
-                    $('#questModal').modal('hide');
-                    $('#successModal').modal('show');
+        function successPopup(messageId){
+            if(messageId != null || messageId != ''){
+                $('#signup').modal('hide');
+                $('#questModal').modal('hide');
+                $('#successModal').modal('show');
+            }
+            else{
+                alert('Something went wrong');
+            }
+        }
+        function sendInBlueEarlyBeta(email, fname, lname) {
+            const options = {
+                method: 'POST',
+                headers: {
+                    accept: 'application/json',
+                    'content-type': 'application/json',
+                    'api-key': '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'
                 },
-                error: function (xhr, status) {
-                    if(status == "error"){
-                        $(".error-label").text("This email is already been register for beta.");
-                    }else{
-                        alert('something went wrong');
-                    }
+                body: JSON.stringify({
+                    attributes: {FNAME: fname, LNAME: lname},
+                    listIds: [3],
+                    updateEnabled: false,
+                    email: email,
+                    emailBlacklisted: false,
+                    smsBlacklisted: false
+                })
+            };
+            fetch('https://api.sendinblue.com/v3/contacts', options)
+            .then(response => successPopup(response.messageId))
+        }
+        function sendInBlueNewsLetter(email) {
+            const options = {
+                method: 'POST',
+                headers: {
+                    accept: 'application/json',
+                    'content-type': 'application/json',
+                    'api-key': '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'
                 },
-            });
+                body: JSON.stringify({
+                    listIds: [2],
+                    updateEnabled: false,
+                    email: email,
+                    emailBlacklisted: false,
+                    smsBlacklisted: false
+                })
+            };
+            fetch('https://api.sendinblue.com/v3/contacts', options)
+            .then(response => successPopup(response.messageId))
+        }
+
+        function sendInBlueQuestionMail(email, fullname, msg ) {
+            const options = {
+                method: 'POST',
+                headers: {
+                    accept: 'application/json',
+                    'content-type': 'application/json',
+                    'api-key': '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'
+                },
+                body: JSON.stringify({
+                    sender: {email: 'contact@jobfactor.com', name: 'JobFactor'},
+                    to: [{email: 'contact@jobfactor.com', name: 'JobFactor'}],
+                    replyTo: {email: email},
+                    htmlContent: `<h4>Email:</h4> <p>${email }</p> <h4>Full name:</h4> <p> ${fullname}</p> <h4>Message:</h4><p>${msg }</p>`,
+                    subject: 'JobFactor Question'
+                })
+            };
+            fetch('https://api.sendinblue.com/v3/smtp/email', options)
+            .then(response => response.json())
+            // .then(response => console.log("response :",response.messageId))
+            .then(response => successPopup(response.messageId))
+            .catch(err => console.error(err));
+            
         }
 
         $('.signUp').click(function(e){
@@ -537,7 +589,7 @@
 
             if($('#betaCheck').is(":checked") == true && email != '' && fullName != ''){
                 $(".error-label").text(" ");
-                sendToMailchimp(email, fullName[0], fullName[1] || "", "");
+                sendInBlueEarlyBeta(email, fullName[0], fullName[1] || "", "");
             }else{
                 $(".error-label").text("please fill all the values.");
             }
@@ -552,9 +604,22 @@
 
             if($('#betaCheck2').is(":checked") == true && email != '' && fullName != '' && message != ''){
                 $(".error-label").text(" ");
-                sendToMailchimp(email, fullName[0], fullName[1] || "", message);
+                sendInBlueQuestionMail(email, fullName, message);
             }else{
                 $(".error-label").text("please fill all the values.");
+            }
+        });
+
+        $('.sendMail').click(function(e){
+            e.preventDefault();
+            var email = $('#email3').val();
+
+            if(email != ''){
+                $(".error-label").text(" ");
+                sendInBlueNewsLetter(email);
+            }
+            else{
+                alert('something went wrong');
             }
         });
     </script>
