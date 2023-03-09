@@ -19,16 +19,34 @@ li.nav-item a:hover {border-radius: 6px;color: white !important;}
 .btn.btn-secondary {color: #05668D; border-color: #05668D; background-color: white;padding: 6px 40px;}
 .required-label2,.required-label4{
     display: none;
-    font-size: 14px;
+    font-size: 12px;
     color: red;
 }
 .required-label, .required-label3,.required-label5{
     display: none;
     position: absolute;
-    top: -19px;
-    font-size: 14px;
+    bottom: -36px;
+    font-size: 12px;
     color: red;
     left: 0;
+}
+.form-floating input{
+    background: transparent;
+    border: none;
+}
+.form-floating>.form-control, .form-floating>.form-select {
+    height: calc(1.5rem + 2px);
+    line-height: 1.25;
+}
+.form-floating>label{
+    padding: 9px !important;
+    color: #7d858c;
+}
+.form-floating>.form-control:focus, .form-floating>.form-control:not(:placeholder-shown) {
+    padding-top: 2rem !important;
+    padding-bottom: 0.725rem !important;
+    background: transparent !important;
+    box-shadow: none !important;
 }
 
 .btn-primary::before {
@@ -100,7 +118,7 @@ li.nav-item a:hover {border-radius: 6px;color: white !important;}
 .modal-body{ padding: 32px 40px; }
 .modal-header p{ font-family: 'Open Sans'; font-style: normal; font-weight: 400; font-size: 16px; color: #808080; margin-top: 20px; }
 .modal .form-check-input:checked { background-color: #05668d; border-color: #05668d; }
-.modal .input-group { position: relative; background-color: #FAFAFA; border-radius: 0; padding: 8px 4px; border-bottom: 2px solid #D9D9D9; margin-bottom: 24px; }
+.modal .input-group { position: relative; background-color: #FAFAFA; border-radius: 0; padding: 8px 4px; border-bottom: 2px solid #D9D9D9; margin-bottom: 30px; }
 .modal .input-group .form-input { display: block; background: none; font-size: 16px; font-weight: 500; padding: 17px 5px 0px 10px; width: 100%; border: none; }
 .modal .input-group span{ padding: 10px; }
 .modal .input-group .form-input:focus { outline: none; border-color: #D9D9D9; }

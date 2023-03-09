@@ -216,29 +216,34 @@
                     <form id="signupForm">
                         <div class="input-group">
                             <span><i class="fa-solid fa-user"></i></span>
-                            <div style="width: 80%;">
-                                <p class="required-label">Please Enter Your Name</p>
-                                <input type="text" id="fullname1" class="form-input required"  onkeyup="this.setAttribute('value', this.value);" value="" required />
-                                <label for="fullname" class="form-input-label">Full Name</label>
+                           
+                            <div class="form-floating">
+                                <input type="text" class="form-control required" id="fullname1" placeholder="name@example.com">
+                                <label for="fullname1">Please Enter Your Name</label>
                             </div>
+                            <p class="required-label">Please Enter Your Name</p>
+
                         </div>
                         <div class="input-group">
                             <span><i class="fa-solid fa-envelope"></i></span>
-                            <div style="width: 80%;">
-                                <p class="required-label3">Please enter correct email address before submitting</p>
-                                <p class="required-label">Please Enter Email Address</p>
-                                <input type="email" id="email1" class="form-input required"  onkeyup="this.setAttribute('value', this.value);" value="" required/>
-                                <label for="email" class="form-input-label">Email</label>
+
+                            <div class="form-floating">
+                                <input type="email" class="form-control required" id="email1" placeholder="name@example.com">
+                                <label for="email1">Email address</label>
                             </div>
+                            <p class="required-label">Please Enter Email Address</p>
+                            <p class="required-label3">Please enter correct email address before submitting</p>
+                            
+                            
                         </div>
                         <div class="mb-3">
                             <div class="form-check">
-                                <p class="required-label2">You must agree before submitting</p>
                                 <input class="form-check-input required-check" type="checkbox" id="betaCheck">
                                 <label class="form-check-label" for="betaCheck">
                                 I would love to get an early access for Beta
                                 </label>
                             </div>
+                            <p class="required-label2">You must agree before submitting</p>
                         </div>
                         <button type="button" class="btn btn-primary signUp submitBtn">Sign-up for Beta</button>
                     </form>
@@ -287,31 +292,34 @@
                     </div>
                     <div class="input-group">
                         <span><i class="fa-solid fa-user"></i></span>
-                        <div>
-                            <p class="required-label">Please Enter Your Name</p>
-                            <input type="text" id="fullname2" class="form-input required"  onkeyup="this.setAttribute('value', this.value);" value="" />
-                            <label for="fullname2" class="form-input-label">Full Name</label>
+                        <div class="form-floating">
+                            <input type="text" class="form-control required" id="fullname2" placeholder="name@example.com">
+                            <label for="fullname2">Please Enter Your Name</label>
                         </div>
+                        <p class="required-label">Please Enter Your Name</p>
                     </div>
                     <div class="input-group">
                         <span><i class="fa-solid fa-envelope"></i></span>
-                        <div>
-                            <p class="required-label5">Please enter correct email address before submitting</p>
-                            <p class="required-label">Please Enter Email Address</p>
-                            <input type="email" id="email2" class="form-input required"  onkeyup="this.setAttribute('value', this.value);" value="" />
-                            <label for="email2" class="form-input-label">Email</label>
+                        <div class="form-floating">
+                            <input type="email" class="form-control required" id="email2" placeholder="name@example.com">
+                            <label for="email2">Please Enter Your Name</label>
                         </div>
+                        <p class="required-label">Please Enter Email Address</p>
+                        <p class="required-label5">Please enter correct email address before submitting</p>
+                    </div>
+                    <div>
+                        <textarea id="message2" class="form-control required" placeholder="Write your comment or question" rows="7"></textarea>
                     </div>
                     <p class="required-label4">Please Enter Your Message</p>
-                    <textarea id="message2" class="form-control required" placeholder="Write your comment or question" rows="7"></textarea>
+
                     <div class="mb-3">
                         <div class="form-check">
-                            <p class="required-label2">You must agree before submitting</p>
                             <input class="form-check-input required-check" type="checkbox" id="betaCheck2">
                             <label class="form-check-label" for="betaCheck">
                             I would love to get an early access for Beta
                             </label>
                         </div>
+                        <p class="required-label2">You must agree before submitting</p>
                     </div>
                     <button type="button" class="btn btn-primary signUp2 submitBtn">Sign-up for Beta</button>
                 </form>
@@ -382,22 +390,22 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.3/jquery.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
-            $(document).ready(function(){
-                var btn = $('#button');
-                $(window).scroll(function() {
-                if ($(window).scrollTop() > 300) {
-                    btn.addClass('show');
-                } else {
-                    btn.removeClass('show');
-                }
-                });
-
-                btn.on('click', function(e) {
-                    e.preventDefault();
-                    $('html, body').animate({scrollTop:0}, '300');
-                });
+        $(document).ready(function(){
+            var btn = $('#button');
+            $(window).scroll(function() {
+            if ($(window).scrollTop() > 300) {
+                btn.addClass('show');
+            } else {
+                btn.removeClass('show');
+            }
             });
-        </script>
+
+            btn.on('click', function(e) {
+                e.preventDefault();
+                $('html, body').animate({scrollTop:0}, '300');
+            });
+        });
+    </script>
     <script>
         function validateEmail($email) {
             var emailReg = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;
@@ -415,13 +423,13 @@
                     } 
                     err = err + innerErr;
                     if(innerErr > 0){
-                        $(that).prev('.required-label').css('display','block');
-                        $(that).prev('.required-label4').css('display','block');
+                        $(that).parent().next('.required-label').css('display','block');
+                        $(that).parent().next('.required-label4').css('display','block');
                         $(that).focus();
                         $(that).addClass('error');
                     } else {
-                        $(that).prev('.required-label').css('display','none');
-                        $(that).prev('.required-label4').css('display','none');
+                        $(that).parent().next('.required-label').css('display','none');
+                        $(that).parent().next('.required-label4').css('display','none');
                         $(that).removeClass('error');
                     }
                     break;
@@ -463,7 +471,7 @@
                     'api-key': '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'
                 },
                 body: JSON.stringify({
-                    attributes: {FNAME: fname, LNAME: lname},
+                    attributes: {FIRSTNAME: fname, LASTNAME: lname},
                     listIds: [3],
                     updateEnabled: false,
                     email: email,
@@ -475,26 +483,6 @@
             .then(response => response.json())
             // .then(response => console.log("id:",response.id))
             .then(response => successPopup(response.id,response.message))
-        }
-
-        function sendInBlueNewsLetter(email) {
-            const options = {
-                method: 'POST',
-                headers: {
-                    accept: 'application/json',
-                    'content-type': 'application/json',
-                    'api-key': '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'
-                },
-                body: JSON.stringify({
-                    listIds: [2],
-                    updateEnabled: false,
-                    email: email,
-                    emailBlacklisted: false,
-                    smsBlacklisted: false
-                })
-            };
-            fetch('https://api.sendinblue.com/v3/contacts', options)
-            .then(response => successPopup(response.messageId))
         }
 
         function sendInBlueQuestionMail(email, fullname, msg ) {
@@ -532,7 +520,7 @@
             });
 
             $("#signup").find('.required-check:visible').each(function(i,box){
-            error += validateField('check', this);
+              error += validateField('check', this);
             });
 
             console.log(error);
@@ -564,7 +552,7 @@
             });
 
             $("#questModal").find('.required-check:visible').each(function(i,box){
-                error += validateField('check', this);
+                 error += validateField('check', this);
             });
 
             if(error == 0){
@@ -580,12 +568,13 @@
         $('.sendMail').click(function(e){
             e.preventDefault();
             var email = $('#email3').val();
+            $("#email1").val(email);
             if(email != ''){
+                $('#signup').modal('show');
                 $(this).attr("disabled",true);
-                sendInBlueNewsLetter(email);
             }
             else{
-                alert('something went wrong');
+                alert('Please enter Email to subscribe');
             }
         });
 
