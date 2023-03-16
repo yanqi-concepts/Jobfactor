@@ -355,3 +355,19 @@ footer p,.footer-nav{ font-family: 'Open Sans'; font-style: normal; font-weight:
 @media only screen and (max-width: 1350px) {
     .right-image img { bottom: -166px; width: 100%; }
 }
+
+/* mockup image under call to action */
+@media screen and (max-height: 770px) and (min-width: 991px) {
+    .hero-section, .hero-section>.container-fluid, .hero-section>.container-fluid>.flip {
+        min-height: 800px;
+    }
+    .bottom-image {
+        position: absolute;
+        bottom: 0;
+        top: 500px;
+    }
+    .bounce-1 {
+        min-height: 800px;
+        max-height: 900px;
+    }
+}
