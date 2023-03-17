@@ -355,3 +355,10 @@ footer p,.footer-nav{ font-family: 'Open Sans'; font-style: normal; font-weight:
 @media only screen and (max-width: 1350px) {
     .right-image img { bottom: -166px; width: 100%; }
 }
+@media screen and (max-height: 780px) and (min-width: 991px){
+    .bottom-image {
+        position: absolute;
+        bottom: 0;
+        top: 500px;
+    }
+}
