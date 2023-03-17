@@ -194,12 +194,13 @@ li.nav-item a:hover {border-radius: 6px;color: white !important;}
 }
 
 /*---- hero section ------*/
-.hero-section{ height: 100vh; overflow: hidden; position: relative;top: -15px; padding-top: 10px;}
+.hero-section{ min-height: 900px; height: 100vh;height: 100vh; overflow: hidden; position: relative;top: -15px; padding-top: 10px;}
 .hero-section h2{ font-family: 'Rajdhani', sans-serif; font-size: 48px; color: #454F54; font-weight: 700;}
 .hero-section p{ color: #67818B; font-size: 18px; }
 .hero-section button{font-weight: bold; padding: 25px 45px; font-size: 21px;}
-.bottom-image{ position: absolute; bottom: 0; width: 70%; }
+.bottom-image {position: absolute;bottom: 0;object-fit: contain;width: 70vh;min-width: 550px;}
 .bounce-1 {
+    min-height: 900px;
     height: 100vh;
     object-fit: cover;
     object-position: top;
@@ -245,7 +246,7 @@ li.nav-item a:hover {border-radius: 6px;color: white !important;}
 .score2 input{ height: 68px; background: #FFFFFF; border-radius: 4px; border: none; margin-top: 22px; }
 .score2 button{ padding: 10px 31px; border-radius: 4px; position: absolute; top: 8px; right: 12px; }
 .right-image{ position: relative; }
-.right-image img{ position: absolute; object-fit: cover; bottom: -344px; right: 0; width: 85%; }
+.right-image img{ position: absolute; object-fit: cover; bottom: -344px; right: 0; min-width: 646px;}
 /*---- score 2 section ------*/
 
 /*---- dream section ------*/
@@ -317,6 +318,12 @@ footer p,.footer-nav{ font-family: 'Open Sans'; font-style: normal; font-weight:
     .aboutus h1{ font-size: 36px; }
     .email-section h1{ font-size: 25px; text-align: center; }
 }
+@media only screen and (max-width: 1354px) {
+    .right-image img {
+        min-width: unset;
+        width: 100%;
+    }
+}
 @media only screen and (max-width: 991px) {
     .nav-link { margin: 6px; }
     .nav-item-res{display: block !important;}
@@ -352,6 +359,7 @@ footer p,.footer-nav{ font-family: 'Open Sans'; font-style: normal; font-weight:
     .footer-sec{ flex-direction: column; gap:0px; margin-top: 17px; }
 }
 
-@media only screen and (max-width: 1350px) {
-    .right-image img { bottom: -166px; width: 100%; }
+
+@media only screen and (max-width: 1245px) {
+    .bottom-image{min-width: 450px;}
 }
