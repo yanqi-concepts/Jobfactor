@@ -198,7 +198,7 @@ li.nav-item a:hover {border-radius: 6px;color: white !important;}
 .hero-section h2{ font-family: 'Rajdhani', sans-serif; font-size: 48px; color: #454F54; font-weight: 700;}
 .hero-section p{ color: #67818B; font-size: 18px; }
 .hero-section button{font-weight: bold; padding: 25px 45px; font-size: 21px;}
-.bottom-image{ position: absolute; bottom: 0; width: 85vh; padding-right: 5vw; }
+.bottom-image{ position: absolute; bottom: 0; width: 70%; }
 .bounce-1 {
     height: 100vh;
     object-fit: cover;
@@ -354,11 +354,4 @@ footer p,.footer-nav{ font-family: 'Open Sans'; font-style: normal; font-weight:
 
 @media only screen and (max-width: 1350px) {
     .right-image img { bottom: -166px; width: 100%; }
-}
-@media screen and (max-height: 780px) and (min-width: 991px){
-    .bottom-image {
-        position: absolute;
-        bottom: 0;
-        top: 500px;
-    }
 }
